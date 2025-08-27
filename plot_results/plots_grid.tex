@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+
+% Margin settings
+\usepackage[a4paper,margin=0.8cm]{geometry}
+
+% Optional packages for math and encoding
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+
+\usepackage{graphicx}   % for including images
+\usepackage{subcaption} % for subfigures
+
+\def\apx{\mathrm{apx}}
+
+\begin{document}
+\begin{center}
+{\Large Av-BER/H-BER plots in grids}\\
+{\today}
+\end{center}
+
+\def\insertSubfigs#1#2#3#4{
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=1.1\textwidth]{fig/ber_contours_PSK#1_tau0.0_eta1.0_Napx#2_RPP#3_mg#4.pdf}
+    \end{subfigure}
+    ~
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=1.1\textwidth]{fig/ber_contours_PSK#1_tau0.3_eta1.0_Napx#2_RPP#3_mg#4.pdf}
+    \end{subfigure}
+    ~
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=1.1\textwidth]{fig/ber_contours_PSK#1_tau0.5_eta1.0_Napx#2_RPP#3_mg#4.pdf}
+    \end{subfigure}\\
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=1.1\textwidth]{fig/ber_contours_PSK#1_tau0.0_eta0.6_Napx#2_RPP#3_mg#4.pdf}
+    \end{subfigure}
+    ~
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=1.1\textwidth]{fig/ber_contours_PSK#1_tau0.3_eta0.6_Napx#2_RPP#3_mg#4.pdf}
+    \end{subfigure}
+    ~
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=1.1\textwidth]{fig/ber_contours_PSK#1_tau0.5_eta0.6_Napx#2_RPP#3_mg#4.pdf}
+    \end{subfigure}
+}
+
+\begin{figure}[htbp]
+    \centering
+	\insertSubfigs{2}{3}{0}{4}
+    \caption{2-PSK, $N_\apx=3$, no RPP, marginalization operation $\max(\frac{1}{\sigma_w^2}.)$.}
+    %\label{fig:main}
+\end{figure}
+\begin{figure}[htbp]
+    \centering
+	\insertSubfigs{2}{3}{1}{4}
+    \caption{2-PSK, $N_\apx=3$, with RPP, marginalization operation $\max(\frac{1}{\sigma_w^2}.)$.}
+    %\label{fig:main}
+\end{figure}
+\begin{figure}[htbp]
+    \centering
+	\insertSubfigs{4}{3}{0}{4}
+    \caption{4-PSK, $N_\apx=3$, no RPP, marginalization operation $\max(\frac{1}{\sigma_w^2}.)$.}
+    %\label{fig:main}
+\end{figure}
+\begin{figure}[htbp]
+    \centering
+	\insertSubfigs{4}{3}{1}{4}
+    \caption{4-PSK, $N_\apx=3$, with RPP, marginalization operation $\max(\frac{1}{\sigma_w^2}.)$.}
+    %\label{fig:main}
+\end{figure}
+
+
+
+
+
+%---------------------
+\def\insertSubfigsBERvsSNR#1#2#3#4{
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=1.1\textwidth]{fig/ber_PSK#1_tau0.0_eta1.0_Napx#2_RPP#3_mg#4.pdf}
+    \end{subfigure}
+    ~
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=1.1\textwidth]{fig/ber_PSK#1_tau0.3_eta1.0_Napx#2_RPP#3_mg#4.pdf}
+    \end{subfigure}
+    ~
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=1.1\textwidth]{fig/ber_PSK#1_tau0.5_eta1.0_Napx#2_RPP#3_mg#4.pdf}
+    \end{subfigure}\\
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=1.1\textwidth]{fig/ber_PSK#1_tau0.0_eta0.6_Napx#2_RPP#3_mg#4.pdf}
+    \end{subfigure}
+    ~
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=1.1\textwidth]{fig/ber_PSK#1_tau0.3_eta0.6_Napx#2_RPP#3_mg#4.pdf}
+    \end{subfigure}
+    ~
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=1.1\textwidth]{fig/ber_PSK#1_tau0.5_eta0.6_Napx#2_RPP#3_mg#4.pdf}
+    \end{subfigure}
+}
+\begin{figure}[htbp]
+    \centering
+	\insertSubfigsBERvsSNR{2}{3}{1}{4}
+    \caption{2-PSK, $N_\apx=3$, with RPP, marginalization operation $\max(\frac{1}{\sigma_w^2}.)$.}
+    %\label{fig:main}
+\end{figure}
+\begin{figure}[htbp]
+    \centering
+	\insertSubfigsBERvsSNR{4}{3}{1}{4}
+    \caption{4-PSK, $N_\apx=3$, with RPP, marginalization operation $\max(\frac{1}{\sigma_w^2}.)$.}
+    %\label{fig:main}
+\end{figure}
+
+
+\end{document}
